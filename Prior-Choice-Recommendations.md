@@ -29,7 +29,7 @@ For an example of a problem with the naive assumption of prior independence, see
 Putting Background Information About Relative Risks into Conjugate Prior Distributions, by Sander Greenland, Biometrics 57, 663-670 (2001), Simpson’s Paradox From Adding Constants in Contingency Tables as an Example of Bayesian Noncollapsibility, by Sander Greenland, American Statistician 64, 340-344 (2010).
 
 # General principles
-  * [Simpson et al. paper](http://arxiv.org/abs/1403.4630) has principles based on nestable models
+  * [Simpson et al., 2017](https://doi.org/10.1214/16-STS576) has principles based on nestable models
   * Many times when people recommend default priors, they are restricting to some version of conjugacy for closed forms or for Gibbs; we don't care about that
   * Computational goal in Stan:  reducing instability which can typically arise from bad geometry in the posterior, heavy tails that can cause Stan to adapt poorly and have heavy tails
   * Some principles we don't like:  invariance (that is, setting up a prior based on invariance principles without a sense of what is the meaning of the parameter), Jeffreys (see BDA for brief discussion of this point), maximum entropy
@@ -151,12 +151,21 @@ By default we scale the prior for regression coefficients based on the data. (se
   A recommended easy default option is
   * nu ~ gamma(2,0.1); 
 
-  This was proposed and anlysed by Juárez and Steel (2010) (Model-based clustering of non-Gaussian panel data based on skew-t distributions. Journal of Business & Economic Statistics 28, 52–66.). Juárez and Steel compare this to Jeffreys prior and report that the difference is small.  Simpson et al (2014) (arXiv:1403.4630) propose a theoretically well justified "penalised complexity (PC) prior", which they show to have a good behavior for the degrees of freedom, too. PC prior might be the best choice, but requires numerical computation of the prior (which could computed in a grid and interpolated etc.). It is available as **INLA:::inla.pc.ddof** for dof>2 and a standardized Student's-t. It would be feasible to implement it in Stan, but it would require some work. Unfortunately no-one has compared PC prior and this gamma prior directly, but based on the discussion with Daniel Simpson, although PC prior would be better this gamma(2,0.1) prior is not a bad choice. Thus, I would use it until someone implements the PC prior for degrees of freedom of the Student's t in Stan.
+  This was proposed and anlysed by Juárez and Steel (2010) (Model-based clustering of non-Gaussian panel data based on skew-t distributions. Journal of Business & Economic Statistics 28, 52–66.). Juárez and Steel compare this to Jeffreys prior and report that the difference is small.  Simpson et al. ([2017](https://doi.org/10.1214/16-STS576)) propose a theoretically well justified "penalised complexity (PC) prior", which they show to have a good behavior for the degrees of freedom, too. PC prior might be the best choice, but requires numerical computation of the prior (which could computed in a grid and interpolated etc.). It is available as **INLA:::inla.pc.ddof** for dof>2 and a standardized Student's-t. It would be feasible to implement it in Stan, but it would require some work. Unfortunately no-one has compared PC prior and this gamma prior directly, but based on the discussion with Daniel Simpson, although PC prior would be better this gamma(2,0.1) prior is not a bad choice. Thus, I would use it until someone implements the PC prior for degrees of freedom of the Student's t in Stan.
 
   It's also a good idea to have a lower limit depending on how many finite moments for Student's t is desired. A reasonable default choice would be to declare
   * real\<lower=1\> nu;
 
   but in some cases it may be useful to have a higher lower limit.
+
+# Prior for the shape parameter in negative-binomial distribution
+
+For the shape parameter `phi` as parameterised in Stan [`neg_binomial_2_log`](https://mc-stan.org/docs/functions-reference/unbounded_discrete_distributions.html#neg-binom-2-log) (and used, e.g. by `brms`) which controls the overdispersion (a smaller value is more overdispersed, a larger value is close to Poisson) an easy default choice is
+  * `phi ~ inv_gamma(0.4, 0.3)`
+
+where `inv_gamma()` is [inverse-gamma distribution as parameterized in Stan](https://mc-stan.org/docs/functions-reference/positive_continuous_distributions.html#inverse-gamma-distribution).
+
+This prior approximates well (minimizing the KL-divergence with the values rounded to one digit) the PC(lambda=1) prior derived by [Simpson et al. (2017)](https://doi.org/10.1214/16-STS576) (they derive the prior on alpha=1/phi, but transformation to phi is trivial).
 
 # Prior for elasticities (regressions on log-log scale)
   * We expect these to be between 0 and 1. But we don't want hard constraints.  So maybe N(.5,.5) is a good default
