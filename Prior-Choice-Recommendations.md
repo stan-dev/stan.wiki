@@ -165,7 +165,7 @@ For the shape parameter `phi` as parameterised in Stan [`neg_binomial_2_log`](ht
 
 where `inv_gamma()` is [inverse-gamma distribution as parameterized in Stan](https://mc-stan.org/docs/functions-reference/positive_continuous_distributions.html#inverse-gamma-distribution).
 
-This prior approximates well (minimizing the KL-divergence with the values rounded to one digit) the PC(lambda=1) prior derived by [Simpson et al. (2017)](https://doi.org/10.1214/16-STS576) (they derive the prior on alpha=1/phi, but transformation to phi is trivial).
+This prior approximates well (minimizing the KL-divergence with the values rounded to one digit) the PC(lambda=1) prior derived by [Simpson et al. (2017)](https://doi.org/10.1214/16-STS576). The derivation of the approximation and plots are shown in [a notebook by Aki Vehtari](https://users.aalto.fi/~ave/casestudies/Priors/negbinomial_shape_prior.html).
 
 # Prior for elasticities (regressions on log-log scale)
   * We expect these to be between 0 and 1. But we don't want hard constraints.  So maybe N(.5,.5) is a good default
