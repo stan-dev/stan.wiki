@@ -66,10 +66,11 @@ Michael Betancourt has some related ideas here:  https://betanalpha.github.io/as
 
 Erik van Zwet suggests an Edlin factor of 1/2.  Assuming that the existing or published estimate is unbiased with known standard error, this corresponds to a default prior that is normal with mean 0 and sd equal to the standard error of the data estimate.  This can't be right--for any given experiment, as you add data, the standard error should decline, so this would suggest that the prior depends on sample size.  (On the other hand, the prior can often only be understood in the context of the likelihood; http://www.stat.columbia.edu/~gelman/research/published/entropy-19-00555-v2.pdf, so we can't rule out an improper or data-dependent prior out of hand.)
 
+We used empirical data from two corpuses (the Cochrane database of medical experiments and the Open Science Framework of behavioral experiments) to estimate general priors for treatment effects.  These were normal mixtures (0.42 normal(0,1.5) + 0.58 normal(0,3.5) and 0.57 normal(0,0.7) + 0.43 normal(0,4.0), respectively); see here:  https://sites.stat.columbia.edu/gelman/research/published/default_prior_zwet.pdf.
+
 Anyway, the discussion with Zwet got me thinking.  If I see an estimate that's 1 se from 0, I tend not to take it seriously; I partially pool it toward 0.  So if the data estimate is 1 se from 0, then, sure, the normal(0, se) prior seems reasonable as it pools the estimate halfway to 0.  But if the data estimate is, say, 4 se's from zero, I wouldn't want to pool it halfway:  at this point, zero is not so relevant.  This suggests something like a t prior.  Again, though, the big idea here is to scale the prior based on the standard error of the estimate.
 
 Another way of looking at this prior is as a formalization of what we do when we see estimates of treatment effects.  If the estimate is only 1 standard error away from zero, we don't take it too seriously:  sure, we take it as some evidence of a positive effect, but far from conclusive evidence--we partially pool it toward zero.  If the estimate is 2 standard errors away from zero, we still think the estimate has a bit of luck to it--just think of the way in which researchers, when their estimate is 2 se's from zero, (a) get excited and (b) want to stop the experiment right there so as not to lose the magic--hence some partial pooling toward zero is still in order.  And if the estimate is 4 se's from zero, we just tend to take it as is.
-
 
 # Generic prior for anything
   * Andrew has been using independent N(0,1), as in section 3 of this paper:  http://www.stat.columbia.edu/~gelman/research/published/stan_jebs_2.pdf
@@ -86,7 +87,7 @@ Another way of looking at this prior is as a formalization of what we do when we
   * Once parameters are scale-free, we want them to be on "unit scale"--that is, of order of magnitude 1.  We don't want parameters to have values like 0.01 or 100, we want them to be not too far or too close to 0.  How should we do this?  The typical method is to divide by the scale. We prefer a robust estimator of the scale (such as the MAD) over the sample standard deviation. 
     * But sometimes parameters really are close to 0 on a real scale, and we need to allow that.  For example, the tiny effect of some ineffective treatment.  We would not want to "artificially" scale this up to 1 just to follow some principle.  Here's an example:  in education it's hard to see big effects.  An effect of .1 sd is actually pretty damn big, given that "1 sd" represents all the variation across kids.  In a setting where true effects are small, we need to allow that.
 
-# Story: When the generic prior fails. The case of the Negative Binomial.
+# Story: When the generic prior fails. The case of the negative binomial.
 
 The generic prior for everything can fail dramatically when the parameterization of the distribution is bad. One example that pops up from time to time (both in INLA and rstanarm) is the problems in putting priors on the over-dispersion parameter of the negative binomial distribution. 
 
@@ -113,13 +114,14 @@ The generic prior works much much better on the parameter `1/phi`.  Even better,
     * Gamma(2,0) biases the estimate upward.  When number of groups is small, try Gamma(2,1/A), where A is a scale parameter representing how high tau can be.
   * For a correlation parameter, a Beta(2,2) parameter on (rho + 1)/2 will keep the point estimate away from the boundary.
     * Again, for full Bayes, a uniform prior on rho will serve a similar purpose.  But for modal estimation, the Beta(2,2) prior will keep the estimate off the boundary while allowing it to be arbitrarily close if so demanded by the data.
-  * For a hierarchical covariance matrix, we suggest a Wishart (not inverse-Wishart) prior; see this paper by Chung et al.:  http://www.stat.columbia.edu/~gelman/research/published/chung_cov_matrices.pdf
+  * For a boundary-avoiding prior for a hierarchical covariance matrix, we suggest a Wishart (not inverse-Wishart) prior; see this paper by Chung et al.:  http://www.stat.columbia.edu/~gelman/research/published/chung_cov_matrices.pdf
   * For _non_ hierarchical variance and covariance parameters--that is, when these are estimated using direct data--we don't usually need these boundary-avoiding priors, even for modal estimation, because the likelihood goes to zero at the degenerate points of the model.  Hierarchical models are different because the data for these distributions are not directly observed, and it turns out that zero group-level variances can be consistent with the data.
   * Thus, boundary-avoiding priors for modal estimation can be useful for other models with indirect data, such as latent-parameter models and measurement-error models.
 
 # Prior for linear regression
   * Rescale predictors and outcomes
   * By default, use the same sorts of priors we recommend for logistic regression?
+  * In statistical workflow, we will fit regressions with different numbers of predictors to the same data.  If we use a flat or weak prior, there can be systematic effects as we increase the dimensionality of the problem.  For simple linear regression, this is a well-known issue and it's no big deal--you just do the "degrees of freedom" correction and divide by n-k instead of n-1 when estimating the variance.  There are also fixes for logistic regression and other generalized linear models.  But for hierarchical models, it's not so easy to correct for artifacts arising from high-dimensional flat or very weak priors (see for example section 3 of this paper:  https://sites.stat.columbia.edu/gelman/research/published/deep.pdf) and it can make sense to use classes of priors for regression coefficients that yield posteriors with a stable behavior as the number of predictors increases.  One possibility is the R2D2 prior, which sets up the prior on R-squared (Zhang, Y. D., Naughton, B. P., Bondell, H. D., & Reich, B. J. (2020). Bayesian regression using a prior on the model fit: The R2-D2 shrinkage prior. Journal of the American Statistical Association. https://arxiv.org/pdf/1609.00046.pdf, Aguilar J. E. & Bürkner P. C. (2022). Intuitive Joint Priors for Bayesian Linear Multilevel Models: The R2D2M2 prior. ArXiv preprint.  ttps://arxiv.org/pdf/2208.07132.pdf). These are in Stan via brms:  https://paulbuerkner.com/brms/reference/R2D2.html
 
 # Prior for the regression coefficients in logistic regression (non-sparse case)
 
