@@ -181,6 +181,7 @@ This prior approximates well (minimizing the KL-divergence with the values round
 # Prior for a covariance matrix
   * There is a consensus now to decompose a covariance matrix into a correlation matrix and something else. There is less consensus on whether the something else should be standard deviations or variances and less consensus on what the prior should be.
   * If doing modal estimation, see section on [Boundary Avoiding Priors](#boundary-avoiding-priors-for-modal-estimation-posterior-mode-map-marginal-posterior-mode-marginal-maximum-likelihood-mml) above.
+  * Our paper, [Visualizing distributions of covariance matrices.](https://sites.stat.columbia.edu/gelman/research/unpublished/Visualization.pdf), discusses the inverse-Wishart, scaled inverse-Wishart, Wishart, and LKJ priors for covariance matrices.  Nowadays we usually use LKJ(1) which is uniform on the correlations (under the constraint that the correlation matrix be positive definite) or LKJ(2) which is the multivariate analogy of the beta(2,2) distribution and goes to 0 at the boundary of positive definiteness.
 
 # Prior for scale parameters in hierarchical models
   * Gelman (2006) suggested half-Cauchy with mode at 0 and scale set to a large value (in the 8-schools example, we used the value 25), or with the scale estimated from data in a hierarchical-hierarchical setting in which there are many variance parameters which can be given a common prior.
