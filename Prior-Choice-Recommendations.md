@@ -56,11 +56,13 @@ Putting Background Information About Relative Risks into Conjugate Prior Distrib
 * "The prior can often only be understood in the context of the likelihood": http://www.stat.columbia.edu/~gelman/research/published/entropy-19-00555-v2.pdf
 Or, more generally, in the context of the estimating function, or of the information in the data.
 
-* Prior predictive checking helps to examine how informative the prior on parameters is in the scale of the outcome: https://doi.org/10.1111/rssa.12378
+* Prior predictive checking helps to examine how informative the prior on parameters is in the scale of the outcome: [Visualization in Bayesian Workflow](https://doi.org/10.1111/rssa.12378)
+
+* After conditoning on the data, we can analyse how sensitive the posterior for the quantities of interest is given the prior and likelihood: [Detecting and diagnosing prior and likelihood sensitivity with power-scaling](https://doi.org/10.1007/s11222-023-10366-5).   By looking at the sensitivity with respect to both prior and likelihood is useful, as even vague prior can be influential if the information from the data via likelihood function is weak.
 
 * Here's an idea for not getting tripped up with default priors:  For each parameter (or other qoi), compare the posterior sd to the prior sd.  If the posterior sd for any parameter (or qoi) is _more than 0.1 times the prior sd_, then print out a note:  "The prior distribution for this parameter is informative." Then the user can go back and check that the default prior makes sense for this particular example.
 
-Michael Betancourt has some related ideas here:  https://betanalpha.github.io/assets/case_studies/principled_bayesian_workflow.html
+* Michael Betancourt has some related ideas here:  https://betanalpha.github.io/assets/case_studies/principled_bayesian_workflow.html
 
 # Default prior for treatment effects scaled based on the standard error of the estimate
 
