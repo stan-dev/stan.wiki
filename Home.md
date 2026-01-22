@@ -66,6 +66,10 @@ For testing sampling behavior, see
 
 * [Testing: Samplers](https://github.com/stan-dev/stan/wiki/Testing:-Samplers).
 
+## Stan Governing Body
+
+[Stan Governing Body and elections](https://github.com/stan-dev/stan/wiki/Stan-Governing-Body)
+
 ## Prior choice wiki
 
 Until it can be moved to the user's guide, this repo will continue to host the
