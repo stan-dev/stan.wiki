@@ -66,7 +66,7 @@ For testing sampling behavior, see
 
 * [Testing: Samplers](https://github.com/stan-dev/stan/wiki/Testing:-Samplers).
 
-## Voting on tehcnical issues
+### Voting on technical issues
 
 Stan developers use [a voting system for making technical decisions](https://github.com/stan-dev/stan/wiki/Voting-on-technical-issues) in case of disagreement among developers.
 
