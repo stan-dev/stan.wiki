@@ -1,6 +1,6 @@
 # Voting on technical issues
 
-Stan developers use the following voting system for making technical decisions in case of disagreement among developers.
+Stan developers use the following voting system for making technical decisions in case of disagreement among developers. This is the version of the text approved by SGB in July 2020.
 
 ## When should you call a vote?
 
