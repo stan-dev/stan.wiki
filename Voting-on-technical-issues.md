@@ -22,12 +22,12 @@ If you’re not sure if a vote is required, err on the side of collaborative dec
 
 ## How does voting work?
 
-* Platform for voting is any electronic voting system. The voting does not need to be anonymous. For example “poll” feature on Discourse (https://meta.discourse.org/t/how-to-create-polls/77548) can be used.
+* Platform for voting can be any electronic voting system. The voting does not need to be anonymous. For example “poll” feature on Discourse (https://meta.discourse.org/t/how-to-create-polls/77548) can be used.
 
 * The following procedure will be used:
     * Someone proposes a vote and contacts SGB
-    * The SGB appoints someone to run the vote or recommend to the SGB that the vote not happen
-    * That person sets up the post with the poll, notifies voters, and reports the results after the vote (the fact that a vote has been requested and the final outcome of the vote should be made public).
+    * The SGB will appoint a vote coordinator. The vote coordinator will recommend to the SGB if the the vote should occur. If the SGB agree that the vote should occur, the vote coordinator will administer the vote process.
+    * The vote coordinator sets up the post with the poll, notifies voters, and reports the results after the vote (the fact that a vote has been requested and the final outcome of the vote should be made public).
     * A poll is open for 2 weeks in order to give everyone enough time. If a lazy vote fails and a majority approval is required, please create a new poll and note that it is requesting majority approval.
 * Three vote options are available:
     * +1: Agree
