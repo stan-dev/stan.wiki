@@ -21,6 +21,6 @@ sponsored initiatives.
 * SGB members are elected for 1-2 years. People will be able to nominate themselves for a term of either 1 or 2 years. 
 * Anyone can nominate themselves for the SGB. You do not need to be a Stan developer, just someone interested in the future of the Stan project. 
 * Elections are announced in [Stan discourse](https://discourse.mc-stan.org/). To nominate yourself please respond to the nominations thread in the elections announcement.
-* The electorate consists of Stan developers. We interpret this broadly and include community developers. If you are in doubt or feel you should be eligible to vote, please reach out.
+* The electorate consists of Stan developers. We interpret this broadly and include community developers. The electorate list is the members of ``Stan Development Team'' group in Stan discourse. If you are in doubt or feel you should be eligible to vote, please reach out.
 * The voting is made anonymously using an electronic voting service, such as Helios.
 
