@@ -18,7 +18,6 @@ Below is a list of possible topics for your GSoC project.
 * [loo parallelization](#Loo-parallelization)
 * [bayesplot extensions](#Bayesplot-extensions)
 * [priorsense improvements](#Priorsense-improvements)
-* [Other ideas](#Other-ideas)
 
 
 We are also open to other topics. Contact us by opening an issue here [https://github.com/stan-dev/stan/issues] (we won't accept proposals on topics outside this idea list from people who haven't contacted us before).
@@ -41,7 +40,7 @@ Students who work on Stan can expect their skills to grow in:
 
 We recognize and appreciate the potential utility of artificial intelligence (AI) tools in modern software development. However, for all Stan projects carried out under Google Summer of Code, we require full disclosure of any AI tools used to assist with design, implementation, documentation, or debugging.
 
-The primary goal of the program is learning and skill development, and this goal can be slowed, or even undermined, when contributors rely uncritically on large language models (LLMs) instead of engaging deeply with the underlying concepts and code. We therefore expect participants to use AI tools in a responsible, transparent, and reflective manner, ensuring that these tools support rather than replace their own understanding and contributions.
+The primary goal of the program is learning and skill development, and this goal can be slowed, or even [undermined](https://arxiv.org/abs/2601.20245), when contributors rely uncritically on large language models (LLMs) instead of engaging deeply with the underlying concepts and code. We therefore expect participants to use AI tools in a responsible, transparent, and reflective manner, ensuring that these tools support rather than replace their own understanding and contributions.
 
 
 ---
