@@ -5,6 +5,7 @@ Stan is a probabilistic programming language for statistical inference. The Stan
 
 
 ## Timeline
+
 The timeline of the GSoC internships is available at the [GSoC website](https://developers.google.com/open-source/gsoc/timeline)
 
 # Projects
@@ -40,7 +41,7 @@ Students who work on Stan can expect their skills to grow in:
 
 We recognize and appreciate the potential utility of artificial intelligence (AI) tools in modern software development. However, for all Stan projects carried out under Google Summer of Code, we require full disclosure of any AI tools used to assist with design, implementation, documentation, or debugging.
 
-The primary goal of the program is learning and skill development, and this goal can be slowed—or even undermined—when contributors rely uncritically on large language models (LLMs) instead of engaging deeply with the underlying concepts and code. We therefore expect participants to use AI tools in a responsible, transparent, and reflective manner, ensuring that these tools support rather than replace their own understanding and contributions.
+The primary goal of the program is learning and skill development, and this goal can be slowed, or even undermined, when contributors rely uncritically on large language models (LLMs) instead of engaging deeply with the underlying concepts and code. We therefore expect participants to use AI tools in a responsible, transparent, and reflective manner, ensuring that these tools support rather than replace their own understanding and contributions.
 
 
 ---
@@ -56,7 +57,7 @@ A collection of implemented and tested features enabling parallel execution of f
 
 ### Required skills
 
-Participants should have experience with R programming, package development, and packages like mirai, future, and futurize. They should be familiar with Bayesian statistics and, in particular, with cross-validation techniques, including Pareto smoothed importance sampling (PSIS) and k-fold cross-validation. Experience with the loo package is a plus.
+Participants should have experience with R programming, package development, and packages like mirai, future, and futurize. They should be familiar with Bayesian statistics and with cross-validation techniques, including Pareto smoothed importance sampling (PSIS) and k-fold cross-validation. Experience with the loo package is a plus.
 
 
 ### Info
@@ -67,8 +68,7 @@ Participants should have experience with R programming, package development, and
 
 ## Bayesplot extensions
 
-
-The bayesplot package is widely used in the Stan ecosystem for visualizing the results of Bayesian inference. This project would add new visualisations, improve warning messages to guide users towards best practices, and keep the documentation of the package updated to ensure a low barrier for future contributions.
+The bayesplot package is widely used in the Stan ecosystem for visualizing the results of Bayesian inference. This project would add new visualisations, improve warning messages to guide users towards best practices, and keep the documentation up to date to ensure a low barrier for users and future contributions.
 
 
 ### Expected output
@@ -77,7 +77,7 @@ A collection of implemented and tested features that enhance the user experience
 
 ### Required skills
 
-Participants should have experience with R programming and package development. They should be familiar with Bayesian statistics and, in particular, with methods for predictive checking. Experience with the bayesplot package is a plus.
+Participants should have experience with R programming and package development. They should be familiar with Bayesian statistics and with methods for predictive checking. Experience with the bayesplot package is a plus.
 
 
 ### Info
