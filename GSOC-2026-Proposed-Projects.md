@@ -15,9 +15,9 @@ Students should be familiar with version control using [git and GitHub](https://
 
 Below is a list of possible topics for your GSoC project. 
 
-* [Loo parallelization](#Loo-parallelization)
-* [Bayesplot extensions](#Bayesplot-extensions)
-* [Priorsense improvements](#Priorsense-improvements)
+* [loo parallelization](#Loo-parallelization)
+* [bayesplot extensions](#Bayesplot-extensions)
+* [priorsense improvements](#Priorsense-improvements)
 * [Other ideas](#Other-ideas)
 
 
@@ -32,7 +32,7 @@ When writing your proposal, choose some specific tasks and make sure your propos
 
 Students who work on Stan can expect their skills to grow in:
 
-* Bayesian Inference libraries
+* Bayesian inference libraries
 * Bayesian modelling workflow
 * Software development best practices
 * Usage of R packages like ggplot2, brms, testthat, etc. (depending on the project)
@@ -46,7 +46,7 @@ The primary goal of the program is learning and skill development, and this goal
 
 ---
 
-## Loo parallelization
+## loo parallelization
 
 The loo package is one of the most used packages for cross-validation of Bayesian models and is an integral part of the Stan ecosystem. Many of the internal computations in the LOO package can benefit from parallelization. This project focuses on improving the speed and scalability while keeping a simple-to-use interface.
 
@@ -66,7 +66,7 @@ Participants should have experience with R programming, package development, and
 * Potential mentors: Aki Vehtari, Florence Bockting, Noa Kallioinen
 
 
-## Bayesplot extensions
+## bayesplot extensions
 
 The bayesplot package is widely used in the Stan ecosystem for visualizing the results of Bayesian inference. This project would add new visualisations, improve warning messages to guide users towards best practices, and keep the documentation up to date to ensure a low barrier for users and future contributions.
 
@@ -86,7 +86,7 @@ Participants should have experience with R programming and package development. 
 * Potential mentors: Aki Vehtari, Florence Bockting, Jonah Gabry
 
 
-## Priorsense improvements
+## priorsense improvements
 
 The priorsense package implements efficient prior and likelihood sensitivity checks. It provides numerical and graphical diagnostic checks for Stan models. This project would improve the usability and efficiency of priorsense when working with large Stan models (either many variables or many posterior draws).
 
