@@ -52,6 +52,10 @@ and a separate page for
 
 * [Proposing New Algorithms](https://github.com/stan-dev/stan/wiki/Proposing-Algorithms-for-Inclusion-Into-Stan).
 
+All contributions are subject to Stan's
+
+* [AI Contribution Policy](https://github.com/stan-dev/stan/wiki/AI-Contribution-Policy).
+
 ### Testing frameworks
 
 For unit testing individual functions, see
