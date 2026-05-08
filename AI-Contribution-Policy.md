@@ -1,5 +1,3 @@
-# AI Contribution Policy
-
 We welcome AI-assisted contributions. This policy exists to ensure that all
 contributions remain the work of an accountable human contributor and that our
 community has the transparency it needs to collaborate effectively.
